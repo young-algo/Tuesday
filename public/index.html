@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuesday // Nike Corporate Minimalist Project Tracker</title>
+    <!-- Use Outfit font for clean corporate modern sans-serif and JetBrains Mono for data science numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <!-- Top-bar status alert for offline/sync errors -->
+    <div id="offline-alert" class="sync-banner hidden" role="alert">
+        <span class="sync-indicator"></span> Connection lost. Changes will sync once reconnected.
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">tuesday.</span>
+                <span class="sublogo">nike data science</span>
+            </div>
+            
+            <nav class="project-navigation">
+                <div class="nav-label">Focus</div>
+                <ul class="focus-navigation">
+                    <li id="nav-today" class="project-item">
+                        <span class="project-code">⚡</span>
+                        <span class="project-name-text">Today's Focus</span>
+                        <span id="today-count-badge" class="project-badge">0</span>
+                    </li>
+                </ul>
+
+                <div class="nav-label" style="margin-top: var(--space-lg);">Projects</div>
+                <ul id="project-list" class="project-list">
+                    <!-- Dynamic rendering of projects -->
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <form id="new-project-form" class="quick-form">
+                    <input type="text" id="new-project-input" class="sidebar-input" placeholder="+ Add project... (Code: Name)" aria-label="Add project (Format: CODE: Project Name)" autocomplete="off" required>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Surface -->
+        <main class="main-content">
+            <!-- Project Header -->
+            <header class="project-header">
+                <div class="header-details">
+                    <h1 id="active-project-name" class="project-title">Loading project...</h1>
+                    <div id="active-project-meta" class="project-meta-details">--</div>
+                </div>
+                <div class="header-actions">
+                    <button id="delete-project-btn" class="btn-text-danger" title="Delete current project" aria-label="Delete active project">Delete Project</button>
+                </div>
+            </header>
+
+            <!-- Inline Quick Task Entry -->
+            <section id="task-entry-section" class="task-entry-section">
+                <form id="new-task-form" class="quick-form">
+                    <input type="text" id="new-task-input" class="task-input" placeholder="+ Add new task... (Press Enter to save, 'N' to focus)" aria-label="Add new task to active project" autocomplete="off" required>
+                </form>
+            </section>
+
+            <!-- Kanban Board Grid -->
+            <section id="board-grid" class="board-grid">
+                <!-- Column: Todo -->
+                <div class="board-column" data-status="todo">
+                    <div class="column-header">
+                        <span class="column-title">Todo</span>
+                        <span class="column-count" id="count-todo">0</span>
+                    </div>
+                    <div class="task-list" id="list-todo"></div>
+                </div>
+
+                <!-- Column: In Progress -->
+                <div class="board-column" data-status="in_progress">
+                    <div class="column-header">
+                        <span class="column-title">In Progress</span>
+                        <span class="column-count" id="count-in_progress">0</span>
+                    </div>
+                    <div class="task-list" id="list-in_progress"></div>
+                </div>
+
+                <!-- Column: Blocked -->
+                <div class="board-column" data-status="blocked">
+                    <div class="column-header">
+                        <span class="column-title">Blocked</span>
+                        <span class="column-count" id="count-blocked">0</span>
+                    </div>
+                    <div class="task-list" id="list-blocked"></div>
+                </div>
+
+                <!-- Column: Done -->
+                <div class="board-column" data-status="done">
+                    <div class="column-header">
+                        <span class="column-title">Done</span>
+                        <span class="column-count" id="count-done">0</span>
+                    </div>
+                    <div class="task-list" id="list-done"></div>
+                </div>
+            </section>
+
+            <!-- Today's Focus List Container -->
+            <section id="today-view-container" class="today-view-container hidden">
+                <div class="today-list-wrapper">
+                    <div class="column-header" style="margin-bottom: var(--space-md);">
+                        <span class="column-title">Daily Backlog (Drag vertically to reorder)</span>
+                        <span class="column-count" id="today-list-count">0</span>
+                    </div>
+                    <div class="task-list" id="today-task-list" style="max-width: 650px;"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Keyboard Shortcuts Legend Drawer (Toggled by '?') -->
+    <div id="shortcuts-legend" class="shortcuts-panel hidden">
+        <div class="shortcuts-header">
+            <h3>Keyboard Shortcuts</h3>
+            <button id="close-shortcuts-btn" class="close-btn">&times;</button>
+        </div>
+        <div class="shortcuts-grid">
+            <div class="shortcut-row"><kbd>N</kbd> <span>Focus task input</span></div>
+            <div class="shortcut-row"><kbd>P</kbd> <span>Focus project input</span></div>
+            <div class="shortcut-row"><kbd>Esc</kbd> <span>Unfocus inputs / Close panel</span></div>
+            <div class="shortcut-row"><kbd>Tab</kbd> <span>Navigate lists and inputs</span></div>
+            <div class="shortcut-row"><kbd>?</kbd> <span>Toggle this shortcuts guide</span></div>
+        </div>
+        <div class="shortcuts-footer">
+            Press <kbd>?</kbd> to dismiss this menu
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

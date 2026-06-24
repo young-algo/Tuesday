@@ -1,0 +1,84 @@
+{
+  "projects": [
+    {
+      "id": "ds-run",
+      "code": "DS-RUN",
+      "name": "Nike Running Churn Model",
+      "tasks": [
+        {
+          "id": "task-ds-run-1",
+          "title": "Extract 2025/2026 Run Club user activity datasets from Snowflake",
+          "status": "done",
+          "updatedAt": "2026-06-23T22:00:00.000Z"
+        },
+        {
+          "id": "task-ds-run-2",
+          "title": "Tune XGBoost hyperparameters for running cohort retention",
+          "status": "in_progress",
+          "updatedAt": "2026-06-23T22:10:00.000Z"
+        },
+        {
+          "id": "task-ds-run-3",
+          "title": "Resolve missing heart-rate feature anomalies in workout tables",
+          "status": "blocked",
+          "blockedReason": "Awaiting database refresh from data platform team",
+          "updatedAt": "2026-06-23T22:20:00.000Z"
+        },
+        {
+          "id": "task-ds-run-4",
+          "title": "Build dashboard in Streamlit for VP alignment",
+          "status": "todo",
+          "updatedAt": "2026-06-23T22:25:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "jordan-rec",
+      "code": "JORDAN-REC",
+      "name": "Jordan CTR Recommendation Engine",
+      "tasks": [
+        {
+          "id": "task-jordan-rec-1",
+          "title": "Perform exploratory analysis on Jordan sneaker release CTRs",
+          "status": "done",
+          "updatedAt": "2026-06-23T20:00:00.000Z"
+        },
+        {
+          "id": "task-jordan-rec-2",
+          "title": "Implement collaborative filtering baseline in PyTorch",
+          "status": "in_progress",
+          "updatedAt": "2026-06-23T21:00:00.000Z"
+        },
+        {
+          "id": "task-jordan-rec-3",
+          "title": "Incorporate user sneaker-size preferences into ranking weights",
+          "status": "todo",
+          "updatedAt": "2026-06-23T21:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "athlete-bio",
+      "code": "ATHLETE-BIO",
+      "name": "Athlete Biometrics Analytics Pipeline",
+      "tasks": [
+        {
+          "id": "task-athlete-bio-1",
+          "title": "Map sensor metrics from Apple Watch workout API schemas",
+          "status": "done",
+          "updatedAt": "2026-06-23T18:00:00.000Z"
+        },
+        {
+          "id": "task-athlete-bio-2",
+          "title": "Design low-pass filter algorithm for accelerometer noise reduction",
+          "status": "todo",
+          "updatedAt": "2026-06-23T19:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "todayOrder": [
+    "task-jordan-rec-2",
+    "task-ds-run-3"
+  ]
+}
